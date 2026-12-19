@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Surprise</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ background:linear-gradient(150deg,#102e27,#17483a,#7c2029);
+ color:#fff;text-align:center;
+ overflow-x:hidden;
+}
+.snow{
+ position:fixed;top:-20px;color:white;
+ animation:fall linear infinite;pointer-events:none;
+ z-index:0;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+main{
+ position:relative;z-index:1;
+ max-width:520px;margin:auto;
+ padding:35px 22px 55px;
+}
+h1{color:#f8d98a;font-size:34px}
+.subtitle{color:#fff0d0}
+.gift{
+ font-size:110px;cursor:pointer;
+ margin:35px auto 15px;
+ animation:bounce 1.8s infinite;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+button{
+ background:#c52e3d;color:white;
+ border:2px solid #f5d58b;
+ border-radius:30px;padding:14px 28px;
+ font-size:17px;cursor:pointer;
+}
+#message{
+ display:none;
+ margin-top:30px;padding:25px 20px;
+ background:#fff9e9;color:#31513d;
+ border:4px double #d4a94f;
+ border-radius:18px;
+ line-height:1.8;
+ box-shadow:0 8px 30px #0005;
+}
+#message h2{color:#b52e39}
+.from{color:#a47c32;font-style:italic}
+.footer{margin-top:35px;color:#f6d98a}
+</style>
+</head>
+<body>
+
+<main>
+<h1>🎄 Merry Christmas 🎄</h1>
+<p class="subtitle">A Special Gift Just For You</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+<p id="instruction">Bạn có một món quà bí mật!<br>
+Nhấn vào hộp quà để mở nhé ❤️</p>
+
+<button id="openButton" onclick="openGift()">
+MỞ QUÀ NGAY 🎁
+</button>
+
+<div id="message">
+<h2>✨ Merry Christmas! ✨</h2>
+<p id="wish"></p>
+<p class="from">With love, Your Teammate ❤️</p>
+</div>
+
+<div class="footer">
+❄️ Wishing You Love & Happiness ❄️
+</div>
+</main>
+
+<script>
+const wishes = [
+"Chúc bạn một mùa Giáng sinh thật an lành, ấm áp và ngập tràn niềm vui. Mong rằng mọi điều tốt đẹp nhất sẽ đến với bạn trong mùa lễ hội này nhé!",
+"Merry Christmas! Chúc bạn luôn vui vẻ, nhiều năng lượng tích cực, công việc thuận lợi và cuộc sống lúc nào cũng ngập tràn tiếng cười.",
+"Chúc bạn Noel thật vui bên gia đình và những người thân yêu. Mong ông già Noel sẽ mang đến thật nhiều may mắn, niềm vui và những món quà bất ngờ nhé!",
+"Giáng sinh an lành nha! Chúc bạn luôn giữ được nhiệt huyết, sự lạc quan và tinh thần tích cực trong công việc cũng như cuộc sống.",
+"Chúc bạn một mùa Noel ngập tràn yêu thương, ăn ngon, ngủ ngon, nhận nhiều quà và đặc biệt là luôn có thật nhiều niềm vui mỗi ngày!",
+"Merry Christmas! Cảm ơn bạn vì đã là một người đồng đội tuyệt vời. Chúc bạn luôn thành công, hạnh phúc và gặp nhiều điều may mắn trong thời gian tới.",
+"Chúc bạn mùa Giáng sinh thật chill, deadline nhẹ nhàng, công việc suôn sẻ, lương thưởng rủng rỉnh và niềm vui nhân đôi nhé!",
+"Noel đến rồi, chúc bạn luôn xinh tươi, rạng rỡ, tràn đầy sức khỏe và lúc nào cũng gặp được những điều dễ thương trong cuộc sống!",
+"Chúc bạn một mùa Giáng sinh thật ấm áp. Mong mọi dự định của bạn đều thuận lợi, mọi nỗ lực đều được đền đáp và mọi ước mơ sớm thành hiện thực.",
+"Merry Christmas! Chúc bạn không chỉ nhận được nhiều quà Noel mà còn nhận được thật nhiều cơ hội tốt, thành công mới và những trải nghiệm đáng nhớ.",
+"Chúc bạn Giáng sinh vui vẻ, luôn giữ nụ cười trên môi, tinh thần thoải mái và không bao giờ thiếu động lực để chinh phục những mục tiêu của mình.",
+"Chúc bạn một mùa Noel đầy phép màu! Mong những điều bạn đang mong đợi sẽ sớm trở thành hiện thực, cả trong công việc lẫn cuộc sống cá nhân.",
+"Giáng sinh vui vẻ nhé! Chúc bạn luôn gặp đồng nghiệp dễ thương, khách hàng dễ tính, công việc ít áp lực và ngày nào đi làm cũng tràn đầy năng lượng!",
+"Merry Christmas! Chúc bạn có những ngày nghỉ thật ý nghĩa, tạm gác lại deadline, tận hưởng những khoảnh khắc tuyệt vời bên gia đình và bạn bè.",
+"Chúc bạn mùa Noel này thật nhiều niềm vui, năm mới thật nhiều thành tựu. Mong chúng ta sẽ tiếp tục có thêm nhiều kỷ niệm đẹp và những màn phối hợp ăn ý trong team nhé!",
+"Chúc bạn một mùa Giáng sinh bình an, trái tim luôn ấm áp và túi tiền luôn rủng rỉnh. Mong năm tới sẽ là một hành trình thật rực rỡ của bạn!",
+"Merry Christmas! Chúc bạn luôn hạnh phúc, khỏe mạnh, may mắn và thành công. Cảm ơn vì đã cùng đồng hành, hỗ trợ và tạo nên một team thật tuyệt vời. Hy vọng chúng ta sẽ tiếp tục cùng nhau đạt được nhiều thành tựu hơn nữa!"
+];
+
+function openGift(){
+ const params=new URLSearchParams(location.search);
+ let n=parseInt(params.get("n")||"1",10);
+ if(!Number.isInteger(n)||n<1||n>17)n=1;
+ document.getElementById("wish").textContent=wishes[n-1];
+ document.getElementById("message").style.display="block";
+ document.getElementById("instruction").style.display="none";
+ document.getElementById("openButton").style.display="none";
+ document.querySelector(".gift").textContent="🎉";
+ document.querySelector(".gift").style.animation="none";
+}
+for(let i=0;i<30;i++){
+ let s=document.createElement("div");
+ s.className="snow";
+ s.textContent="❄";
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(4+Math.random()*7)+"s";
+ s.style.animationDelay=(-Math.random()*10)+"s";
+ s.style.fontSize=(10+Math.random()*17)+"px";
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
